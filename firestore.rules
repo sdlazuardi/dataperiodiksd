@@ -1,0 +1,84 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    // Collection: students
+    // Fields:
+    //   - nis: string (required)
+    //   - nisn: string (required)
+    //   - fullName: string (required)
+    //   - sibling: string
+    //   - schoolEmail: string
+    //   - nik: string
+    //   - kkNumber: string
+    //   - previousSchool: string
+    //   - nickname: string
+    //   - gender: string (Laki-laki, Perempuan)
+    //   - studentType: string (Reguler, Berkebutuhan Khusus)
+    //   - birthPlace: string
+    //   - birthDate: string (ISO date)
+    //   - religion: string
+    //   - nationality: string
+    //   - childOrder: number
+    //   - siblingCount: number
+    //   - fullAddress: string
+    //   - motherName: string
+    //   - motherJob: string
+    //   - motherPhone: string
+    //   - motherEmail: string
+    //   - fatherName: string
+    //   - fatherJob: string
+    //   - fatherPhone: string
+    //   - fatherEmail: string
+    //   - photoUrl: string
+    //   - createdBy: string (required, immutable)
+    //   - createdAt: timestamp (required, immutable)
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && (
+        request.auth.token.email == "dini@lazuardi.sch.id" && request.auth.token.email_verified == true
+      );
+    }
+
+    function isValidStudent(data) {
+      return data.nis is string && data.nis.size() > 0 && data.nis.size() < 100 &&
+             data.nisn is string && data.nisn.size() > 0 && data.nisn.size() < 100 &&
+             data.fullName is string && data.fullName.size() > 0 && data.fullName.size() < 200 &&
+             (data.studentType == 'Reguler' || data.studentType == 'Berkebutuhan Khusus') &&
+             data.createdBy == request.auth.uid;
+    }
+
+    match /students/{studentId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() && isValidStudent(request.resource.data) && 
+                    (!('isVerified' in request.resource.data) || request.resource.data.isVerified == false);
+      allow update: if isAuthenticated() && 
+                    (
+                      (isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isVerified'])) ||
+                      (isValidStudent(request.resource.data) && 
+                       request.resource.data.createdBy == resource.data.createdBy &&
+                       request.resource.data.createdAt == resource.data.createdAt &&
+                       request.resource.data.isVerified == resource.data.isVerified)
+                    );
+      allow delete: if isAdmin() || (isAuthenticated() && resource.data.createdBy == request.auth.uid);
+    }
+    
+    // Connection test path
+    match /test/connection {
+      allow read: if true;
+    }
+  }
+}

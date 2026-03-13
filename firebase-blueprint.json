@@ -1,0 +1,48 @@
+{
+  "entities": {
+    "Student": {
+      "title": "Student",
+      "description": "Data periodik siswa SD Lazuardi",
+      "type": "object",
+      "properties": {
+        "nis": { "type": "string", "description": "Nomor Induk Siswa" },
+        "nisn": { "type": "string", "description": "Nomor Induk Siswa Nasional" },
+        "fullName": { "type": "string", "description": "Nama Lengkap Siswa" },
+        "sibling": { "type": "string", "description": "Informasi Saudara" },
+        "schoolEmail": { "type": "string", "description": "Akun Email Sekolah" },
+        "nik": { "type": "string", "description": "Nomor Induk Kependudukan" },
+        "kkNumber": { "type": "string", "description": "Nomor Kartu Keluarga" },
+        "previousSchool": { "type": "string", "description": "Sekolah Asal" },
+        "nickname": { "type": "string", "description": "Nama Kecil" },
+        "gender": { "type": "string", "enum": ["Laki-laki", "Perempuan"] },
+        "studentType": { "type": "string", "enum": ["Reguler", "Berkebutuhan Khusus"] },
+        "birthPlace": { "type": "string", "description": "Tempat Lahir" },
+        "birthDate": { "type": "string", "format": "date", "description": "Tanggal Lahir" },
+        "religion": { "type": "string", "description": "Agama" },
+        "nationality": { "type": "string", "description": "Kewarganegaraan" },
+        "childOrder": { "type": "integer", "description": "Anak ke-" },
+        "siblingCount": { "type": "integer", "description": "Jumlah Saudara" },
+        "fullAddress": { "type": "string", "description": "Alamat Lengkap" },
+        "motherName": { "type": "string", "description": "Nama Ibu" },
+        "motherJob": { "type": "string", "description": "Pekerjaan Ibu" },
+        "motherPhone": { "type": "string", "description": "No. Tlp Ibu" },
+        "motherEmail": { "type": "string", "description": "Alamat Email Ibu" },
+        "fatherName": { "type": "string", "description": "Nama Ayah" },
+        "fatherJob": { "type": "string", "description": "Pekerjaan Ayah" },
+        "fatherPhone": { "type": "string", "description": "No. Tlp Ayah" },
+        "fatherEmail": { "type": "string", "description": "Alamat Email Ayah" },
+        "photoUrl": { "type": "string", "description": "URL Foto Siswa" },
+        "isVerified": { "type": "boolean", "description": "Status verifikasi data" },
+        "createdBy": { "type": "string", "description": "UID pembuat data" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["nis", "nisn", "fullName", "birthDate", "createdBy"]
+    }
+  },
+  "firestore": {
+    "/students": {
+      "schema": "Student",
+      "description": "Koleksi data siswa"
+    }
+  }
+}

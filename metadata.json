@@ -1,0 +1,7 @@
+{
+  "name": "Data Periodik SD Lazuardi",
+  "description": "Aplikasi pendataan periodik siswa SD Lazuardi dengan fitur form input, kalkulasi usia otomatis, dan ekspor data.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
